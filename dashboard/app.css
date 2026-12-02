@@ -1,0 +1,59 @@
+:root {
+  --bg: #0e1420; --panel: #16202f; --panel2: #1b2940; --line: #2a3a52;
+  --text: #e8eef6; --muted: #93a5bd; --accent: #4cc2a1; --accent2: #e8b34b;
+  --low: #3fbf7f; --mod: #a8c256; --elev: #e8a13c; --high: #e05d4d;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+.top { display: flex; gap: 24px; padding: 22px 28px; border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+.top h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.5px; }
+.top h1::after { content: "  RISK-FIRST"; color: var(--accent); font-size: 13px; letter-spacing: 2px; }
+.sub { margin: 0; color: var(--muted); max-width: 640px; }
+.sub strong { color: var(--text); }
+.model-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 12px 16px; max-width: 560px; }
+.model-card h2 { margin: 0 0 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--accent); }
+.model-card p { margin: 4px 0; font-size: 13px; }
+.model-card code { color: var(--accent2); }
+.muted { color: var(--muted); }
+.controls { display: flex; gap: 10px; padding: 14px 28px; align-items: center; flex-wrap: wrap; }
+.controls input, .controls select { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px; font: inherit; }
+.controls input { flex: 1; min-width: 220px; }
+.count { color: var(--muted); font-size: 13px; }
+main { padding: 0 28px 28px; }
+table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 10px; overflow: hidden; font-size: 14px; }
+th, td { padding: 8px 9px; text-align: left; border-bottom: 1px solid var(--line); white-space: nowrap; }
+td.chains { white-space: normal; }
+th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); background: var(--panel2); }
+tbody tr { cursor: pointer; }
+tbody tr:hover { background: var(--panel2); }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+td.name b { display: block; }
+td.name span { color: var(--muted); font-size: 12px; }
+.risk { font-weight: 700; padding: 2px 8px; border-radius: 20px; font-size: 13px; }
+.risk.low { background: #123626; color: var(--low); }
+.risk.mod { background: #2c3317; color: var(--mod); }
+.risk.elev { background: #3a2a12; color: var(--elev); }
+.risk.high { background: #3d1a16; color: var(--high); }
+.up { color: var(--low); } .down { color: var(--high); }
+.badge { display: inline-block; font-size: 11px; background: var(--accent2); color: #221a05; border-radius: 4px; padding: 1px 5px; margin-left: 6px; font-weight: 700; }
+.hint { color: var(--muted); font-size: 13px; }
+#detail { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 18px 22px; margin-top: 8px; }
+#detail h2 { margin: 8px 0 2px; font-size: 24px; }
+#back { background: var(--panel2); color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 12px; cursor: pointer; font: inherit; }
+.dgrid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 28px; }
+.dgrid h3 { font-size: 14px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--accent); margin: 18px 0 8px; }
+.bar { display: grid; grid-template-columns: 110px 1fr 34px; gap: 10px; align-items: center; margin: 6px 0; font-size: 13px; }
+.bar .track { background: var(--bg); border-radius: 6px; height: 12px; overflow: hidden; }
+.bar .fill { height: 12px; border-radius: 6px; background: var(--accent); }
+.bar .fill.warn { background: var(--elev); } .bar .fill.bad { background: var(--high); }
+#dFlags li { margin: 4px 0; }
+#dFlags li.none { color: var(--muted); list-style: none; }
+#dSteps li { margin: 8px 0; }
+#trading { margin-top: 26px; }
+#trading h2 { font-size: 17px; margin-bottom: 4px; }
+#tradingList { display: flex; gap: 12px; flex-wrap: wrap; padding: 0; list-style: none; }
+#tradingList li { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+#tradingList b { display: block; }
+#tradingList span { color: var(--muted); font-size: 13px; }
+footer { padding: 0 28px 22px; color: var(--muted); font-size: 13px; }
+@media (max-width: 900px) { .dgrid { grid-template-columns: 1fr; } }
